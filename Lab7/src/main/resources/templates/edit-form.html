@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Book</title>
+    <style>
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .form-container {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+            width: 360px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: 1px solid #0066cc;
+            background-color: #0066cc;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0055aa;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Edit Book</h2>
+
+<div class="form-container">
+    <form th:action="@{'/edit/' + ${book.id}}" th:object="${book}" method="post">
+
+        <label>Title</label>
+        <input type="text" th:field="*{title}">
+
+        <label>Author</label>
+        <input type="text" th:field="*{author}">
+
+        <label>Pages</label>
+        <input type="number" th:field="*{pages}">
+
+        <label>Genre</label>
+        <input type="text" th:field="*{genre}">
+
+        <label>Description</label>
+        <textarea th:field="*{description}"></textarea>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <div class="actions">
+        <a th:href="@{/}">Back</a>
+    </div>
+</div>
+
+</body>
+</html>
