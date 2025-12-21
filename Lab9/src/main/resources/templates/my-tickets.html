@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>My Tickets</title>
+    <style>
+        body { margin:0; font-family:Segoe UI; background:#f5f6fa; }
+        .container { width:85%; margin:30px auto; }
+        .ticket {
+            background:white;
+            padding:20px;
+            border-radius:14px;
+            margin-bottom:20px;
+            box-shadow:0 6px 14px rgba(0,0,0,0.06);
+        }
+
+        .navbar {
+            background: white;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        .navbar a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 600;
+        }
+        .navbar a:hover { color: #6c5ce7; }
+        .logout {
+            background: #d63031;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>TicketApp</div>
+    <div>
+        <a href="/my/tickets">My tickets</a>
+        <a href="/events">Events</a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           href="/admin/events/new"
+           class="admin-btn">
+            Add event
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           href="/admin/places/new"
+           class="admin-btn">
+            Add place
+        </a>
+    </div>
+    <form th:action="@{/logout}" method="post">
+        <button class="logout">Logout</button>
+    </form>
+</div>
+
+<div class="container">
+    <div th:if="${#lists.isEmpty(tickets)}" class="ticket">
+        You don't have any tickets yet.
+    </div>
+
+    <div th:each="t : ${tickets}" class="ticket">
+        <h4 th:text="${t.event.name}"></h4>
+        <p>
+            <span th:text="${t.event.eventDate}"></span><br>
+            <span th:text="${t.event.place.name}"></span><br>
+            Ticket #<span th:text="${t.number}"></span>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

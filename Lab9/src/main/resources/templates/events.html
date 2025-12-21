@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Events</title>
+    <style>
+        body { margin:0; font-family:Segoe UI; background:#f5f6fa; }
+        .container { width:85%; margin:30px auto; }
+        .card {
+            background:white;
+            padding:20px;
+            border-radius:14px;
+            margin-bottom:25px;
+            box-shadow:0 8px 18px rgba(0,0,0,0.06);
+        }
+        .free { color:#00b894; font-weight:600; }
+        .sold { color:#d63031; font-weight:600; }
+        table { width:100%; border-collapse:collapse; }
+        td, th { padding:10px; border-bottom:1px solid #eee; }
+        button {
+            background:#6c5ce7;
+            border:none;
+            color:white;
+            padding:6px 12px;
+            border-radius:6px;
+        }
+
+        .navbar {
+            background: white;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        .navbar a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 600;
+        }
+        .navbar a:hover { color: #6c5ce7; }
+        .logout {
+            background: #d63031;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>TicketApp</div>
+    <div>
+        <a href="/my/tickets">My tickets</a>
+        <a href="/events">Events</a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           href="/admin/events/new"
+           class="admin-btn">
+            Add event
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           href="/admin/places/new"
+           class="admin-btn">
+            Add place
+        </a>
+    </div>
+    <form th:action="@{/logout}" method="post">
+        <button class="logout">Logout</button>
+    </form>
+</div>
+
+<div class="container">
+    <div th:each="e : ${events}" class="card">
+        <h3 th:text="${e.name}"></h3>
+        <p>
+            <span th:text="${e.eventDate}"></span> |
+            <span th:text="${e.place.name}"></span>
+        </p>
+
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+
+            <tr th:each="t : ${e.tickets}">
+                <td th:text="${t.number}"></td>
+                <td th:text="${t.cost} + ' $'"></td>
+                <td>
+                    <span th:text="${t.status}"
+                          th:classappend="${t.status.name() == 'FREE'} ? 'free' : 'sold'">
+                    </span>
+                </td>
+                <td>
+                    <form th:if="${t.status.name() == 'FREE'}"
+                          th:action="@{/events/buy/{id}(id=${t.id})}"
+                          method="post">
+                        <button>Buy</button>
+                    </form>
+                    <span th:if="${t.status.name() == 'SOLD'}">Sold</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

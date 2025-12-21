@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header class="navbar">
+    <div class="brand">🎟 TicketApp</div>
+
+    <div class="nav-links">
+        <a th:href="@{/my/tickets}">My tickets</a>
+        <a th:href="@{/events}">Events</a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           th:href="@{/admin}">
+            Admin
+        </a>
+    </div>
+
+    <div class="user-box">
+        <span sec:authentication="name"></span>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout-btn">Logout</button>
+        </form>
+    </div>
+</header>
+
+</body>
+</html>
